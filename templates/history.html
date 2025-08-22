@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+
+<video class="background-video" autoplay muted loop>
+  <source src="{{ url_for('static', filename='bg.mp4') }}" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<nav class="nav">
+  <div class="nav-left">
+    <div class="logo-dot"></div>
+    <span class="brand">LuxuryStock</span>
+  </div>
+  <div class="nav-right">
+    <a class="link" href="{{ url_for('dashboard') }}">← Back</a>
+    <a class="link" href="{{ url_for('logout') }}">Logout ⎋</a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="glass card">
+    <h2 class="section-title">Prediction History</h2>
+    {% if rows %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>When (UTC)</th><th>Company</th><th>Ticker</th><th>Open</th><th>High</th><th>Low</th><th>Volume</th><th>Prediction</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r['created_at'][:19] }}</td>
+              <td>{{ r['company'] }}</td>
+              <td>{{ r['ticker'] }}</td>
+              <td>{{ r['open'] }}</td>
+              <td>{{ r['high'] }}</td>
+              <td>{{ r['low'] }}</td>
+              <td>{{ r['volume'] }}</td>
+              <td class="gold">{{ r['prediction'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="muted">No history yet — go make a prediction!</p>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block body %}
+
+<video class="background-video" autoplay muted loop>
+  <source src="{{ url_for('static', filename='bg.mp4') }}" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='stock_icon.png') }}" />
+
+<nav class="nav">
+  <div class="nav-left">
+    <div class="logo-dot"></div>
+    <span class="brand">LuxuryStock</span>
+  </div>
+  <div class="nav-right">
+    <span class="user">Hi, {{ username }}</span>
+    <a class="link" href="{{ url_for('logout') }}">Logout ⎋</a>
+  </div>
+</nav>
+
+<main class="main">
+  <section class="grid-2">
+    <div class="glass card">
+      <h2 class="section-title">Make a Prediction</h2>
+      <form id="predict-form" autocomplete="off" class="form-grid">
+        <input id="company" type="text" class="input" placeholder="Company (e.g. Tesla (TSLA))" list="companies" required />
+        <datalist id="companies">
+          <option value="Apple (AAPL)"></option>
+          <option value="Amazon (AMZN)"></option>
+          <option value="Tesla (TSLA)"></option>
+          <option value="Reliance (RELIANCE.NS)"></option>
+          <option value="Tata Steel (TATASTEEL.NS)"></option>
+          <option value="Microsoft (MSFT)"></option>
+          <option value="Asian Paints (ASIANPAINT.NS)"></option>
+        </datalist>
+
+        <input type="number" step="any" id="open" class="input" placeholder="Open Price" required />
+        <input type="number" step="any" id="high" class="input" placeholder="High Price" required />
+        <input type="number" step="any" id="low" class="input" placeholder="Low Price" required />
+        <input type="number" step="any" id="volume" class="input" placeholder="Volume Traded" required />
+        <button class="btn btn-gradient">Predict →</button>
+      </form>
+
+      <div id="predict-loader" class="loader hidden">Predicting…</div>
+      <div id="predict-error" class="alert hidden"></div>
+    </div>
+
+    <div class="glass card">
+      <h2 class="section-title">Result</h2>
+      <div id="prediction-section" class="hidden">
+        <div class="result-header">
+          <div class="chip chip-gold" id="pred-company">Company</div>
+          <div class="chip chip-accent" id="pred-ticker">(TICK)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Predicted Close</div>
+          <div class="stat-value" id="pred-value">$0.00</div>
+        </div>
+        <canvas id="result-graph" height="120"></canvas>
+        <div class="center mt-16">
+          <a class="link" href="{{ url_for('history') }}">View History</a>
+        </div>
+      </div>
+      <div id="empty-state" class="muted center">Fill the form to see the prediction and chart.</div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
