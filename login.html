@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-lux{% endblock %}
+{% block body %}
+
+<video class="background-video" autoplay muted loop>
+  <source src="{{ url_for('static', filename='bg.mp4') }}" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<div class="center-wrap">
+  <div class="glass card-glow">
+    <div class="card-header">
+      <h1 class="title">Sign In</h1>
+      <p class="subtitle">Welcome back to <span class="brand">LuxuryStock</span></p>
+    </div>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}" class="form-grid full">
+      <input name="username" type="text" placeholder="Username" required autocomplete="username" class="input" />
+      <input name="password" type="password" placeholder="Password" required autocomplete="current-password" class="input" />
+      <button class="btn btn-gradient">Login</button>
+    </form>
+
+    <div class="muted small mt-12">No account? <a class="link" href="{{ url_for('register') }}">Register</a></div>
+  </div>
+</div>
+{% endblock %}
